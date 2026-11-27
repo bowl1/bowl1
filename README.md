@@ -29,10 +29,9 @@ An AI-powered content generation system that understands user intent, retrieves 
 - **Quality evaluation:** Combines deterministic validation with optional LLM-as-a-Judge evaluation before saving final outputs
 - **LLM observability:** Integrated Langfuse to trace agent execution, tool calls, evaluation results, retries, and available token usage and latency metrics
 - **Secure user workspaces:** Supabase Auth, PostgreSQL, and backend token validation for private templates, conversations, and saved drafts
-- **Multilingual support:** English, Chinese, and Danish, with configurable tone and writing style
-- **Deployment & CI/CD:** Docker, GitHub Actions, Vercel, and AWS EC2
+- **Deployment & CI/CD:** Docker, GitHub Actions, Vercel, and Azure Container App
 
-**Tech:** React, TypeScript, Python, FastAPI, LangGraph, LangChain, Langfuse, RAG, pgvector, BM25, Supabase (Auth, PostgreSQL), DeepSeek API, OpenAI Embeddings, Docker, GitHub Actions, Vercel, AWS EC2
+**Tech:** React, TypeScript, Python, FastAPI, LangGraph, LangChain, Langfuse, RAG, pgvector, BM25, Supabase (Auth, PostgreSQL), DeepSeek API, OpenAI Embeddings, Docker, GitHub Actions, Vercel, Azure Container App
 
 ---
 
@@ -57,17 +56,6 @@ A **published iOS app** that transforms fridge photos into personalized recipes 
 
 ---
 
-#### Ask My Docs — PDF-based RAG Chatbot  
-🔗 https://github.com/bowl1/AskMyDocs-AI-app  
-🌐 https://askmydocument.vercel.app  
-
-- Built a **document-grounded AI assistant** that answers questions strictly from user-uploaded PDFs.
-- Always provides **page-level citations** and refuses to hallucinate.
-- Deployed backend and frontend separately with automated CI/CD pipelines.
-
-**Tech:** Python, LangChain, TypeScript, FastAPI, React, RAG, ChromaDB, Tailwind CSS, Docker, GitHub Actions, LLMs, Vercel, AWS, HuggingFace，OpenAI-compatible LLM APIs (DeepSeek)
-
----
 
 #### 👻 My Little Ghost — Anonymous Social Platform  
 🔗 https://github.com/bowl1/social-chat-app  
@@ -79,6 +67,18 @@ Figma: https://github.com/bowl1/Figma-Portfolio  (user case interview, UI design
 - Implemented authentication, media uploads, and scalable feed interactions.
 
 **Tech:** React, Tanstack Query, Zustand, TypeScript, Next.js, PostgreSQL, Prisma, Firebase Auth, Vercel, Figma, HTML,CSS, Styled component
+
+---
+
+#### Ask My Docs — PDF-based RAG Chatbot  
+🔗 https://github.com/bowl1/AskMyDocs-AI-app  
+🌐 https://askmydocument.vercel.app  
+
+- Built a **document-grounded AI assistant** that answers questions strictly from user-uploaded PDFs.
+- Always provides **page-level citations** and refuses to hallucinate.
+- Deployed backend and frontend separately with automated CI/CD pipelines.
+
+**Tech:** Python, LangChain, TypeScript, FastAPI, React, RAG, ChromaDB, Tailwind CSS, Docker, GitHub Actions, LLMs, Vercel, AWS, HuggingFace，OpenAI-compatible LLM APIs (DeepSeek)
 
 ---
 
@@ -104,6 +104,24 @@ Figma: https://github.com/bowl1/Figma-Portfolio  (user case interview, UI design
 **Tech:** Python, PyTorch, Machine Learning, Federated Learning, LSTM, Time-Series Forecasting, FastApi, React, deep learning, ETL pipelines, TypeScript
 
 ---
+#### Crypto Data Pipeline — Production-Style Lakehouse
+🔗 https://github.com/bowl1/crypto-data-pipeline
+
+A data engineering pipeline that ingests real-time cryptocurrency market data and transforms it into analysis-ready datasets using a modern lakehouse architecture.
+
+- Designed a three-layer lakehouse architecture (Raw → Silver → Gold) on Databricks with Delta Tables and AWS S3
+- Built Apache Airflow DAGs for orchestrated, scheduled ingestion from Binance and Coinbase APIs
+- Implemented dbt transformation models for cross-source price reconciliation and business-ready aggregations
+- Applied incremental MERGE operations to avoid full reloads and reduce compute cost
+- Built automated data quality checks covering freshness, completeness, null rates, and duplicate detection
+- Containerised the full pipeline with Docker for reproducible local development
+
+**Tech**: Python, Apache Airflow, dbt, Databricks, Delta Lake, AWS S3, Parquet, SQL, Docker
+
+---
+
+
+### Cloud & Devops:
 
 #### Wind Power Forecasting System
 🔗 https://github.com/bowl1/short-time-wind-energy-forecasting-system  
@@ -122,21 +140,6 @@ An end-to-end wind power forecasting system for Scotland’s **Orkney Islands**,
 
 ---
 
-#### Crypto Data Pipeline — Production-Style Lakehouse
-🔗 https://github.com/bowl1/crypto-data-pipeline
-
-A data engineering pipeline that ingests real-time cryptocurrency market data and transforms it into analysis-ready datasets using a modern lakehouse architecture.
-
-- Designed a three-layer lakehouse architecture (Raw → Silver → Gold) on Databricks with Delta Tables and AWS S3
-- Built Apache Airflow DAGs for orchestrated, scheduled ingestion from Binance and Coinbase APIs
-- Implemented dbt transformation models for cross-source price reconciliation and business-ready aggregations
-- Applied incremental MERGE operations to avoid full reloads and reduce compute cost
-- Built automated data quality checks covering freshness, completeness, null rates, and duplicate detection
-- Containerised the full pipeline with Docker for reproducible local development
-
-**Tech**: Python, Apache Airflow, dbt, Databricks, Delta Lake, AWS S3, Parquet, SQL, Docker
-
----
 
 ### Java:
 
