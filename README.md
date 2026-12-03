@@ -21,17 +21,17 @@ Email: bowenivy0@gmail.com
 An AI-powered content generation system that understands user intent, retrieves and selects the most relevant writing templates, and generates context-aware content based on their structure and style. Combines **hybrid retrieval (semantic search + BM25)** with **LangGraph agent workflows** to automate template selection, drafting, evaluation, and iterative refinement.
 
 **Features**
-- **Intelligent template selection:** Matches user intent to suitable writing templates through pgvector semantic search, BM25 keyword retrieval, weighted reranking, and relevance-score gating
+- **Intelligent template selection:** Matches user intent to suitable writing templates through pgvector semantic search, BM25 keyword retrieval, weighted reranking, confidence gating, and user selection when top candidates are close
 - **RAG-based content generation:** Uses retrieved templates as structural and stylistic guidance to produce context-aware drafts instead of relying solely on generic LLM prompts
 - **Agentic workflow orchestration:** Built a LangGraph-controlled loop for planning, tool execution, template retrieval, drafting, evaluation, revision, and bounded retries
 - **Dual generation strategies:** Supports template-guided generation and freeform generation when users prefer creative flexibility
 - **Iterative refinement:** Enables multi-turn editing, session recovery, conversation memory, previous-result retrieval, and revision summaries
-- **Quality evaluation:** Combines deterministic validation with optional LLM-as-a-Judge evaluation before saving final outputs
+- **Quality evaluation:** Combines deterministic validation with optional LLM-as-a-Judge evaluation; only accepted drafts replace saved results, while rejected attempts remain inspectable
 - **LLM observability:** Integrated Langfuse to trace agent execution, tool calls, evaluation results, retries, and available token usage and latency metrics
-- **Secure user workspaces:** Supabase Auth, PostgreSQL, and backend token validation for private templates, conversations, and saved drafts
-- **Deployment & CI/CD:** Docker, GitHub Actions, Vercel, and Azure Container App
+- **Secure user workspaces:** Supabase Auth, backend token validation, and transaction-scoped tenant identity with forced PostgreSQL RLS for private templates, conversations, and saved drafts
+- **Deployment & CI/CD:** Backend/frontend regression checks and database migration checks; Docker releases to Azure Container Apps through GitHub Actions OIDC, with readiness checks and rollback attempts; frontend on Vercel
 
-**Tech:** React, TypeScript, Python, FastAPI, LangGraph, LangChain, Langfuse, RAG, pgvector, BM25, Supabase (Auth, PostgreSQL), DeepSeek API, OpenAI Embeddings, Docker, GitHub Actions, Vercel, Azure Container App
+**Tech:** React, TypeScript, Python, FastAPI, LangGraph, LangChain, Langfuse, RAG, pgvector, BM25, Supabase (Auth, PostgreSQL), DeepSeek API, OpenAI Embeddings, Docker, GitHub Actions, Vercel, Azure Container Apps, Azure Container Registry, OIDC
 
 ---
 
@@ -46,8 +46,9 @@ A **published iOS app** that transforms fridge photos into personalized recipes 
 - **Agentic recipe generation** using LangGraph, structured outputs, deterministic guardrails, LLM-as-a-Judge evaluation, and bounded retries
 - **MCP-based tool integration** for authenticated access to user inventory and dietary preferences
 - **Supabase Auth + PostgreSQL** with Row Level Security (RLS) for secure, user-specific data
-- **Offline-aware favorites and inventory**, with local caching and synchronization
-- **AI-generated recipe images** and subscription management via RevenueCat and Apple in-app purchases
+- **Offline-aware favorites and inventory**, with per-account caching and offline deletions synchronized on foreground reconnection
+- **AI-generated recipe images** with private storage and reuse; backend-verified subscriptions via RevenueCat and Apple in-app purchases
+- **AI usage controls:** Backend-managed usage reservations, idempotency, and image leases to limit paid operations and reduce duplicate work
 - **Testing & AI evaluation:** pytest, Node.js and SQL tests, TypeScript checks, custom offline evaluation pipelines for ingredient recognition and recipe quality, and regression testing
 - **LLM observability:** Langfuse tracing for generation rounds, guardrail rejections, evaluation scores, and recipe selection outcomes during development
 - **CI/CD & deployment:** Automated checks with GitHub Actions, FastAPI deployment on Render, and published on the Apple App Store
@@ -56,6 +57,24 @@ A **published iOS app** that transforms fridge photos into personalized recipes 
 
 ---
 
+
+#### 🗂️ Ordkort — Danish Vocabulary Trainer
+
+🔗 [GitHub](https://github.com/bowl1/ordkort)<br>
+🌐 [Live App](https://learn-danish.bowen-dev.dk)
+
+A Danish vocabulary trainer covering **515 verbs across six decks**, built with **C# / .NET 10, ASP.NET Core Minimal APIs, EF Core, PostgreSQL, and React**. Combines spaced repetition with transactional review updates and Azure infrastructure as code.
+
+- **Vocabulary practice:** Searchable cards with Danish verb forms, English/Chinese meanings, examples, and usage notes; flip-card reviews with Again, Hard, Good, and Easy ratings
+- **Spaced repetition:** Pure, testable SM-2 scheduler with due-card scheduling, daily review counts, and study streaks
+- **Backend design:** Endpoint → service → EF Core layers, dependency injection, encapsulated card state, asynchronous database access, and atomic card/review-log updates
+- **Testing:** xUnit, FakeTimeProvider, and PostgreSQL integration tests through Testcontainers cover scheduling, transactions, API validation, imports, and database permissions
+- **Azure deployment:** React on Azure Static Web Apps, .NET API on App Service, and Azure PostgreSQL with managed identity and Microsoft Entra ID for password-free database access
+- **Infrastructure & CI/CD:** Bicep, GitHub Actions OIDC deployments, and infrastructure PR what-if previews through a separate preview identity
+
+**Tech:** C#, .NET 10, ASP.NET Core Minimal APIs, EF Core, Npgsql, PostgreSQL, React, TypeScript, Vite, xUnit, Testcontainers, Docker Compose, Azure Static Web Apps, Azure App Service, Managed Identity, Microsoft Entra ID, Bicep, GitHub Actions, OIDC
+
+---
 
 #### 👻 My Little Ghost — Anonymous Social Platform  
 🔗 https://github.com/bowl1/social-chat-app  
@@ -75,10 +94,10 @@ Figma: https://github.com/bowl1/Figma-Portfolio  (user case interview, UI design
 🌐 https://askmydocument.vercel.app  
 
 - Built a **document-grounded AI assistant** that answers questions strictly from user-uploaded PDFs.
-- Always provides **page-level citations** and refuses to hallucinate.
+- Returns **page-level citations** and is designed to refuse answers unsupported by retrieved context.
 - Deployed backend and frontend separately with automated CI/CD pipelines.
 
-**Tech:** Python, LangChain, TypeScript, FastAPI, React, RAG, ChromaDB, Tailwind CSS, Docker, GitHub Actions, LLMs, Vercel, AWS, HuggingFace，OpenAI-compatible LLM APIs (DeepSeek)
+**Tech:** Python, LangChain, TypeScript, FastAPI, React, Vite, RAG, ChromaDB, Tailwind CSS, Docker, GitHub Actions, Vercel, AWS EC2, HuggingFace Embeddings (intfloat/e5-small-v2), OpenAI-compatible LLM APIs (DeepSeek)
 
 ---
 
@@ -99,21 +118,21 @@ Figma: https://github.com/bowl1/Figma-Portfolio  (user case interview, UI design
 - Designed a **behaviour-aware auto-split clustering strategy** to hierarchically group
   heterogeneous clients and privacy friendly.
 - Trained **cluster-specific federated LSTM models** and evaluated metrics.
-- Build a React interface to for users interacting with models
+- Built a separate **React + Django demonstration app** with an interactive turbine map and 24-hour forecast charts, using synthetic turbine data, locations, and predictions
 
-**Tech:** Python, PyTorch, Machine Learning, Federated Learning, LSTM, Time-Series Forecasting, FastApi, React, deep learning, ETL pipelines, TypeScript
+**Tech:** Python, PyTorch, Flower, Federated Learning, LSTM, Time-Series Forecasting, pandas, scikit-learn; **Demo:** Django, React, Vite, Leaflet, Chart.js, HDF5
 
 ---
 #### Crypto Data Pipeline — Production-Style Lakehouse
 🔗 https://github.com/bowl1/crypto-data-pipeline
 
-A data engineering pipeline that ingests real-time cryptocurrency market data and transforms it into analysis-ready datasets using a modern lakehouse architecture.
+A data engineering pipeline that ingests hourly BTC/ETH OHLCV candles from Binance and Coinbase on a daily schedule and transforms them into analysis-ready datasets using a modern lakehouse architecture.
 
 - Designed a three-layer lakehouse architecture (Raw → Silver → Gold) on Databricks with Delta Tables and AWS S3
 - Built Apache Airflow DAGs for orchestrated, scheduled ingestion from Binance and Coinbase APIs
 - Implemented dbt transformation models for cross-source price reconciliation and business-ready aggregations
-- Applied incremental MERGE operations to avoid full reloads and reduce compute cost
-- Built automated data quality checks covering freshness, completeness, null rates, and duplicate detection
+- Used checkpointed ingestion with a 48-hour overlap and incremental Delta MERGE for Gold marts; rebuilt the Silver staging layer each run
+- Built automated data quality checks covering freshness, completeness, duplicates, and cross-source price differences, with daily health reports
 - Containerised the full pipeline with Docker for reproducible local development
 
 **Tech**: Python, Apache Airflow, dbt, Databricks, Delta Lake, AWS S3, Parquet, SQL, Docker
