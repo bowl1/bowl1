@@ -18,21 +18,61 @@ Email: bowenivy0@gmail.com
 🔗 [GitHub](https://github.com/bowl1/Hey_write)  
 🌐 [Live Demo](https://hey-write.vercel.app) (no account needed)
 
-An agentic template-filling app: upload a Word, Excel or PDF template plus the files that hold the answers (photos, scans, PDFs, emails, spreadsheets), and HeyWrite fills in the template, checks every answer, and shows the exact quote it came from. Answers that cannot be proven stay blank instead of being guessed.
+Upload a Word, Excel or PDF template plus the files that hold the answers (photos, scans, PDFs, emails, spreadsheets). HeyWrite's agent fills in the template, checks every answer, and shows the exact quote it came from. Answers it cannot prove stay blank instead of being guessed.
 
-**Features**
-- **Agentic row filling:** A **LangGraph** agent runs a think → use tools → check loop for each row (up to four rows in parallel), choosing between file search, web search, opening pages, law lookups, central-bank exchange rates and a calculator, within bounded steps and retries
-- **Code-enforced verification:** Code checks that every quote exists in the source text and that every figure and date appears in its quotes or a recomputed calculation; a second model call judges whether the quote supports the answer, and a third looks for files that disagree
-- **Conflict handling:** Amounts and dates are cross-checked across files; when two sources disagree, the user decides and dependent totals follow
-- **Web evidence rules:** A web answer counts as verified only from an official source or two independent sites; pages are fetched server-side, so search summaries are never accepted as proof
-- **Format-preserving output:** Writes reviewed answers back into the original template: Word and Excel keep their formatting and formulas; PDF forms keep their pages, with fillable fields left editable and answers written into the blanks of PDFs without fields; for photos, the source line is outlined on the image
-- **Hybrid retrieval & OCR:** In-memory semantic search (OpenAI embeddings) + BM25 over numbered passages; RapidOCR on the server for photos and scans
-- **Guardrails:** Personal data blocked from web queries, files and pages treated as data rather than instructions, restricted browsing that never reaches the server's own network, and per-visitor and daily caps
-- **Evaluation:** Six hand-labelled cases (Danish rental contracts, multi-currency trips, receipts in photos): the full product got 93/98 values right with **0 wrong answers shown**, vs 62/98 and 8 wrong answers for a single-prompt baseline
-- **Privacy & accounts:** Uploaded source files are never stored; optional Supabase sign-in to save forms, protected by PostgreSQL row-level security
-- **Observability & CI/CD:** Langfuse tracing of steps, latency and tokens (never file text); GitHub Actions runs tests and Supabase migrations, then deploys Docker images to Azure Container Apps via OIDC; frontend on Vercel
+- **Agentic filling:** A **LangGraph** agent works row by row, choosing between file search, web search, law lookups, exchange rates and a calculator, within bounded steps
+- **Code-enforced checks:** Quotes, figures and calculations are verified in code; further model calls judge whether each quote supports its answer and flag files that disagree, which the user then settles
+- **Format-preserving output:** Answers are written back into the original Word, Excel or PDF file, keeping layout, formulas and form fields
+- **Evaluation:** On six hand-labelled cases, 93/98 values correct with **0 wrong answers shown**, vs 62/98 and 8 wrong for a single-prompt baseline
+- **Platform:** Hybrid retrieval (embeddings + BM25), RapidOCR, Langfuse tracing, Supabase Auth with row-level security; Docker on Azure Container Apps via GitHub Actions OIDC, frontend on Vercel
 
-**Tech:** React, TypeScript, Python, FastAPI, LangGraph, Langfuse, DeepSeek API, OpenAI Embeddings, BM25, RapidOCR, PDFium, python-docx, openpyxl, pdfplumber, pypdf, ReportLab, Supabase (Auth, PostgreSQL, RLS), Docker, GitHub Actions, OIDC, Azure Container Apps, Vercel
+**Tech:** React, TypeScript, Python, FastAPI, LangGraph, Langfuse, DeepSeek API, OpenAI Embeddings, BM25, RapidOCR, python-docx, openpyxl, pypdf, Supabase (Auth, PostgreSQL, RLS), Docker, GitHub Actions, Azure Container Apps, Vercel
+
+---
+
+#### 👻 My Little Ghost — Anonymous Social Platform  
+🔗 https://github.com/bowl1/social-chat-app  
+🌐 https://social-chat-dk.vercel.app  
+Figma: https://github.com/bowl1/Figma-Portfolio  (user case interview, UI design and mini component library)
+
+- React **anonymous social sharing platform** , developing from user interview -> product requirement-> logo design -> UI design-> usability testing -> code implementing. 
+- Supports text and media posts with **per-group aliases**, preserving user privacy.
+- Implemented authentication, media uploads, and scalable feed interactions.
+
+**Tech:** React, Tanstack Query, Zustand, TypeScript, Next.js, PostgreSQL, Prisma, Firebase Auth, Vercel, Figma, HTML,CSS, Styled component
+
+---
+
+#### 📞 Escape — Fake Incoming Call App &nbsp;![Android](https://img.shields.io/badge/Published_on-Google_Play-3DDC84?logo=google-play&logoColor=white)
+🔗 https://github.com/bowl1/Escape_mobile_app  
+📲 **Google Play:** https://play.google.com/store/apps/details?id=com.libowen.fakecall
+
+A **published Android app** that generates convincing fake incoming calls to help users gracefully exit awkward situations. Tap once and your phone rings with a realistic ringtone, vibration, caller name — the works.
+
+- One-tap call generation with random callers using relationship labels (Mom, Boss, etc.)
+- Custom caller support — personalize name, number, and photo
+- Scheduling — delay calls from seconds up to 8 hours, works even when the phone is asleep
+- Lock-screen integration — calls appear as genuine incoming calls on the lock screen
+- Contact management — save favorite fake callers with default selection
+
+**Tech:** Kotlin, Jetpack Compose, Material Design 3, Hilt, Room, DataStore, AlarmManager, Foreground Service, Clean Architecture
+
+---
+
+#### 📄 AskMyDocs — Verified PDF Question Answering (RAG)
+
+🔗 [GitHub](https://github.com/bowl1/AskMyDocs-AI-app)  
+🌐 [Live Demo](https://askmydocument.vercel.app)
+
+Ask questions about uploaded PDFs and see the exact sentence behind each answer. The model drafts the answer as separate claims, a second model call checks each claim against the PDF, and code verifies citations, quotes and numbers before anything is shown.
+
+- **Retrieval:** Local E5 embeddings in Chroma fused with BM25, with one bounded follow-up search for unanswered parts
+- **PDF ingestion:** PDFium text extraction, table chunks via pdfplumber, and Tesseract OCR for scanned pages
+- **Guardrails & UX:** Prompt-injection screening, personal-data masking, daily cost caps, and streamed answers with highlighted sources
+- **Evaluation:** On a 40-question benchmark: citation precision 0.93 / recall 0.94, 4/4 correct refusals, 16/16 attack and privacy cases passed
+- **Delivery:** pytest and Playwright in GitHub Actions; Docker backend on AWS EC2 behind nginx, frontend on Vercel
+
+**Tech:** Python, FastAPI, LangChain, RAG, Chroma, BM25, HuggingFace Embeddings (e5-small-v2), DeepSeek API, PDFium, Tesseract OCR, React, TypeScript, Tailwind CSS, Playwright, Docker, nginx, GitHub Actions, AWS EC2, Vercel
 
 ---
 
@@ -58,7 +98,6 @@ A **published iOS app** that transforms fridge photos into personalized recipes 
 
 ---
 
-
 #### 🗂️ Ordkort — Danish Vocabulary Trainer
 
 🔗 [GitHub](https://github.com/bowl1/ordkort)<br>
@@ -74,38 +113,6 @@ A Danish vocabulary trainer covering **515 verbs across six decks**, built with 
 - **Infrastructure & CI/CD:** Bicep, GitHub Actions OIDC deployments, and infrastructure PR what-if previews through a separate preview identity
 
 **Tech:** C#, .NET 10, ASP.NET Core Minimal APIs, EF Core, Npgsql, PostgreSQL, React, TypeScript, Vite, xUnit, Testcontainers, Docker Compose, Azure Static Web Apps, Azure App Service, Managed Identity, Microsoft Entra ID, Bicep, GitHub Actions, OIDC
-
----
-
-#### 👻 My Little Ghost — Anonymous Social Platform  
-🔗 https://github.com/bowl1/social-chat-app  
-🌐 https://social-chat-dk.vercel.app  
-Figma: https://github.com/bowl1/Figma-Portfolio  (user case interview, UI design and mini component library)
-
-- React **anonymous social sharing platform** , developing from user interview -> product requirement-> logo design -> UI design-> usability testing -> code implementing. 
-- Supports text and media posts with **per-group aliases**, preserving user privacy.
-- Implemented authentication, media uploads, and scalable feed interactions.
-
-**Tech:** React, Tanstack Query, Zustand, TypeScript, Next.js, PostgreSQL, Prisma, Firebase Auth, Vercel, Figma, HTML,CSS, Styled component
-
----
-
-#### 📄 AskMyDocs — Verified PDF Question Answering (RAG)
-
-🔗 [GitHub](https://github.com/bowl1/AskMyDocs-AI-app)  
-🌐 [Live Demo](https://askmydocument.vercel.app)
-
-A retrieval-augmented Q&A app that answers questions about uploaded PDFs and shows the exact sentence behind each answer. The model drafts the answer as separate claims, a second model call checks each claim against the PDF, and code verifies citations, quotes and numbers. Only claims that pass are shown.
-
-- **Hybrid retrieval:** Local E5 embeddings in Chroma fused with BM25 and widened with neighbouring text; one bounded follow-up search when part of a question is unanswered
-- **Claim-level verification:** Every claim links to its source page with the supporting text highlighted; questions the documents cannot answer are refused
-- **Robust PDF ingestion:** PDFium text extraction, bordered tables stored as separate chunks via pdfplumber, and Tesseract OCR for scanned pages (English, Danish, Chinese)
-- **Guardrails:** Question screening, removal of instruction-like text from documents, masking of emails, phone, card and IBAN numbers before model calls, and daily cost caps
-- **Streaming UX:** Server-sent events stream checked claims with progress and a stop button; cited whole-document summaries, follow-up question rewriting, and anonymous session isolation
-- **Evaluation:** 40-question benchmark on real PDFs: page recall@4 0.85, citation precision 0.93 / recall 0.94, 4/4 correct refusals with 0 false refusals, 36/36 faithfulness by LLM-as-a-Judge, and 16/16 attack and privacy cases passed
-- **Testing & delivery:** pytest, Playwright browser tests and container smoke tests in GitHub Actions; Dockerized backend on AWS EC2 behind nginx, frontend on Vercel
-
-**Tech:** Python, FastAPI, LangChain, RAG, Chroma, BM25, HuggingFace Embeddings (intfloat/e5-small-v2), DeepSeek API, PDFium, pdfplumber, Tesseract OCR, server-sent events, SQLite, React, TypeScript, Vite, Tailwind CSS, Playwright, Docker, nginx, GitHub Actions, AWS EC2, Vercel
 
 ---
 
@@ -180,21 +187,4 @@ An end-to-end wind power forecasting system for Scotland’s **Orkney Islands**,
 
 ---
 
-### Mobile App:
-
-#### 📞 Escape — Fake Incoming Call App &nbsp;![Android](https://img.shields.io/badge/Published_on-Google_Play-3DDC84?logo=google-play&logoColor=white)
-🔗 https://github.com/bowl1/Escape_mobile_app  
-📲 **Google Play:** https://play.google.com/store/apps/details?id=com.libowen.fakecall
-
-A **published Android app** that generates convincing fake incoming calls to help users gracefully exit awkward situations. Tap once and your phone rings with a realistic ringtone, vibration, caller name — the works.
-
-- One-tap call generation with random callers using relationship labels (Mom, Boss, etc.)
-- Custom caller support — personalize name, number, and photo
-- Scheduling — delay calls from seconds up to 8 hours, works even when the phone is asleep
-- Lock-screen integration — calls appear as genuine incoming calls on the lock screen
-- Contact management — save favorite fake callers with default selection
-
-**Tech:** Kotlin, Jetpack Compose, Material Design 3, Hilt, Room, DataStore, AlarmManager, Foreground Service, Clean Architecture
-
----
 
