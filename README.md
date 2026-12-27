@@ -81,18 +81,13 @@ Ask questions about uploaded PDFs and see the exact sentence behind each answer.
 🔗 https://github.com/bowl1/Food-Mobile-App<br>
 📲 **App Store:** https://apps.apple.com/us/app/fridgeout-recipe-wizard/id6821422636
 
-A **published iOS app** that transforms fridge photos into personalized recipes to reduce food waste. Built with **React Native (Expo + TypeScript)** and a **Python/FastAPI** backend, integrating **OpenAI multimodal models, LangGraph, MCP, and Supabase**.
+A **published iOS app** that turns fridge photos into personalized recipes to reduce food waste, built with **React Native (Expo + TypeScript)** and a **Python/FastAPI** backend.
 
-- **AI ingredient recognition** from fridge photos, with user review and editable inventory
-- **Agentic recipe generation** using LangGraph, structured outputs, deterministic guardrails, LLM-as-a-Judge evaluation, and bounded retries
-- **MCP-based tool integration** for authenticated access to user inventory and dietary preferences
-- **Supabase Auth + PostgreSQL** with Row Level Security (RLS) for secure, user-specific data
-- **Offline-aware favorites and inventory**, with per-account caching and offline deletions synchronized on foreground reconnection
-- **AI-generated recipe images** with private storage and reuse; backend-verified subscriptions via RevenueCat and Apple in-app purchases
-- **AI usage controls:** Backend-managed usage reservations, idempotency, and image leases to limit paid operations and reduce duplicate work
-- **Testing & AI evaluation:** pytest, Node.js and SQL tests, TypeScript checks, custom offline evaluation pipelines for ingredient recognition and recipe quality, and regression testing
-- **LLM observability:** Langfuse tracing for generation rounds, guardrail rejections, evaluation scores, and recipe selection outcomes during development
-- **CI/CD & deployment:** Automated checks with GitHub Actions, FastAPI deployment on Render, and published on the Apple App Store
+- **AI ingredient recognition** from fridge photos, with an editable inventory
+- **Agentic recipe generation** with LangGraph, structured outputs, guardrails, LLM-as-a-Judge evaluation and bounded retries; MCP tools for user inventory and dietary preferences
+- **Secure accounts & payments:** Supabase Auth and PostgreSQL with row-level security; subscriptions verified on the backend via RevenueCat and Apple in-app purchases
+- **Cost controls & offline support:** Usage reservations and idempotency for paid AI calls; offline favorites and inventory that sync on reconnect
+- **Quality & delivery:** pytest, offline evaluation pipelines, Langfuse tracing, GitHub Actions, FastAPI on Render, published on the App Store
 
 **Tech:** React Native, Expo, TypeScript, Python, FastAPI, OpenAI API, LangGraph, MCP, Supabase, PostgreSQL, RevenueCat, Langfuse, pytest, GitHub Actions, Render, Expo EAS
 
