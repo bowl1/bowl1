@@ -18,21 +18,21 @@ Email: bowenivy0@gmail.com
 🔗 [GitHub](https://github.com/bowl1/Hey_write)  
 🌐 [Live Demo](https://hey-write.vercel.app) (no account needed)
 
-An agentic template-filling app: upload a Word or Excel template plus the files that hold the answers (photos, scans, PDFs, emails, spreadsheets), and HeyWrite fills in the template, checks every answer, and shows the exact quote it came from. Answers that cannot be proven stay blank instead of being guessed.
+An agentic template-filling app: upload a Word, Excel or PDF template plus the files that hold the answers (photos, scans, PDFs, emails, spreadsheets), and HeyWrite fills in the template, checks every answer, and shows the exact quote it came from. Answers that cannot be proven stay blank instead of being guessed.
 
 **Features**
 - **Agentic row filling:** A **LangGraph** agent runs a think → use tools → check loop for each row (up to four rows in parallel), choosing between file search, web search, opening pages, law lookups, central-bank exchange rates and a calculator, within bounded steps and retries
 - **Code-enforced verification:** Code checks that every quote exists in the source text and that every figure and date appears in its quotes or a recomputed calculation; a second model call judges whether the quote supports the answer, and a third looks for files that disagree
 - **Conflict handling:** Amounts and dates are cross-checked across files; when two sources disagree, the user decides and dependent totals follow
 - **Web evidence rules:** A web answer counts as verified only from an official source or two independent sites; pages are fetched server-side, so search summaries are never accepted as proof
-- **Format-preserving output:** Writes reviewed answers back into the original Word/Excel template, keeping formatting and formulas; for photos, the source line is outlined on the image
+- **Format-preserving output:** Writes reviewed answers back into the original template: Word and Excel keep their formatting and formulas; PDF forms keep their pages, with fillable fields left editable and answers written into the blanks of PDFs without fields; for photos, the source line is outlined on the image
 - **Hybrid retrieval & OCR:** In-memory semantic search (OpenAI embeddings) + BM25 over numbered passages; RapidOCR on the server for photos and scans
 - **Guardrails:** Personal data blocked from web queries, files and pages treated as data rather than instructions, restricted browsing that never reaches the server's own network, and per-visitor and daily caps
 - **Evaluation:** Six hand-labelled cases (Danish rental contracts, multi-currency trips, receipts in photos): the full product got 93/98 values right with **0 wrong answers shown**, vs 62/98 and 8 wrong answers for a single-prompt baseline
 - **Privacy & accounts:** Uploaded source files are never stored; optional Supabase sign-in to save forms, protected by PostgreSQL row-level security
 - **Observability & CI/CD:** Langfuse tracing of steps, latency and tokens (never file text); GitHub Actions runs tests and Supabase migrations, then deploys Docker images to Azure Container Apps via OIDC; frontend on Vercel
 
-**Tech:** React, TypeScript, Python, FastAPI, LangGraph, Langfuse, DeepSeek API, OpenAI Embeddings, BM25, RapidOCR, PDFium, python-docx, openpyxl, Supabase (Auth, PostgreSQL, RLS), Docker, GitHub Actions, OIDC, Azure Container Apps, Vercel
+**Tech:** React, TypeScript, Python, FastAPI, LangGraph, Langfuse, DeepSeek API, OpenAI Embeddings, BM25, RapidOCR, PDFium, python-docx, openpyxl, pdfplumber, pypdf, ReportLab, Supabase (Auth, PostgreSQL, RLS), Docker, GitHub Actions, OIDC, Azure Container Apps, Vercel
 
 ---
 
