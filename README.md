@@ -13,25 +13,26 @@ Email: bowenivy0@gmail.com
 ---
 ### Full-stack & AI:
 
-#### ✍️ HeyWrite — AI-Powered Template Selection & Content Generation
+#### ✍️ HeyWrite — Turn Messy Files into a Finished, Checked Document
 
 🔗 [GitHub](https://github.com/bowl1/Hey_write)  
-🌐 [Live Demo](https://hey-write.vercel.app)
+🌐 [Live Demo](https://hey-write.vercel.app) (no account needed)
 
-An AI-powered content generation system that understands user intent, retrieves and selects the most relevant writing templates, and generates context-aware content based on their structure and style. Combines **hybrid retrieval (semantic search + BM25)** with **LangGraph agent workflows** to automate template selection, drafting, evaluation, and iterative refinement.
+An agentic template-filling app: upload a Word, Excel or PDF template plus the files that hold the answers (photos, scans, PDFs, emails, spreadsheets), and HeyWrite fills in the template, checks every answer, and shows the exact quote it came from. Answers that cannot be proven stay blank instead of being guessed.
 
 **Features**
-- **Intelligent template selection:** Matches user intent to suitable writing templates through pgvector semantic search, BM25 keyword retrieval, weighted reranking, confidence gating, and user selection when top candidates are close
-- **RAG-based content generation:** Uses retrieved templates as structural and stylistic guidance to produce context-aware drafts instead of relying solely on generic LLM prompts
-- **Agentic workflow orchestration:** Built a LangGraph-controlled loop for planning, tool execution, template retrieval, drafting, evaluation, revision, and bounded retries
-- **Dual generation strategies:** Supports template-guided generation and freeform generation when users prefer creative flexibility
-- **Iterative refinement:** Enables multi-turn editing, session recovery, conversation memory, previous-result retrieval, and revision summaries
-- **Quality evaluation:** Combines deterministic validation with optional LLM-as-a-Judge evaluation; only accepted drafts replace saved results, while rejected attempts remain inspectable
-- **LLM observability:** Integrated Langfuse to trace agent execution, tool calls, evaluation results, retries, and available token usage and latency metrics
-- **Secure user workspaces:** Supabase Auth, backend token validation, and transaction-scoped tenant identity with forced PostgreSQL RLS for private templates, conversations, and saved drafts
-- **Deployment & CI/CD:** Backend/frontend regression checks and database migration checks; Docker releases to Azure Container Apps through GitHub Actions OIDC, with readiness checks and rollback attempts; frontend on Vercel
+- **Agentic row filling:** A **LangGraph** agent runs a think → use tools → check loop for each row (up to four rows in parallel), choosing between file search, web search, opening pages, law lookups, central-bank exchange rates and a calculator, within bounded steps and retries
+- **Code-enforced verification:** Code checks that every quote exists in the source text and that every figure and date appears in its quotes or a recomputed calculation; a second model call judges whether the quote supports the answer, and a third looks for files that disagree
+- **Conflict handling:** Amounts and dates are cross-checked across files; when two sources disagree, the user decides and dependent totals follow
+- **Web evidence rules:** A web answer counts as verified only from an official source or two independent sites; pages are fetched server-side, so search summaries are never accepted as proof
+- **Format-preserving output:** Writes reviewed answers back into the original template: Word and Excel keep their formatting and formulas; PDF forms keep their pages, with fillable fields left editable and answers written into the blanks of PDFs without fields; for photos, the source line is outlined on the image
+- **Hybrid retrieval & OCR:** In-memory semantic search (OpenAI embeddings) + BM25 over numbered passages; RapidOCR on the server for photos and scans
+- **Guardrails:** Personal data blocked from web queries, files and pages treated as data rather than instructions, restricted browsing that never reaches the server's own network, and per-visitor and daily caps
+- **Evaluation:** Six hand-labelled cases (Danish rental contracts, multi-currency trips, receipts in photos): the full product got 93/98 values right with **0 wrong answers shown**, vs 62/98 and 8 wrong answers for a single-prompt baseline
+- **Privacy & accounts:** Uploaded source files are never stored; optional Supabase sign-in to save forms, protected by PostgreSQL row-level security
+- **Observability & CI/CD:** Langfuse tracing of steps, latency and tokens (never file text); GitHub Actions runs tests and Supabase migrations, then deploys Docker images to Azure Container Apps via OIDC; frontend on Vercel
 
-**Tech:** React, TypeScript, Python, FastAPI, LangGraph, LangChain, Langfuse, RAG, pgvector, BM25, Supabase (Auth, PostgreSQL), DeepSeek API, OpenAI Embeddings, Docker, GitHub Actions, Vercel, Azure Container Apps, Azure Container Registry, OIDC
+**Tech:** React, TypeScript, Python, FastAPI, LangGraph, Langfuse, DeepSeek API, OpenAI Embeddings, BM25, RapidOCR, PDFium, python-docx, openpyxl, pdfplumber, pypdf, ReportLab, Supabase (Auth, PostgreSQL, RLS), Docker, GitHub Actions, OIDC, Azure Container Apps, Vercel
 
 ---
 
@@ -89,15 +90,22 @@ Figma: https://github.com/bowl1/Figma-Portfolio  (user case interview, UI design
 
 ---
 
-#### Ask My Docs — PDF-based RAG Chatbot  
-🔗 https://github.com/bowl1/AskMyDocs-AI-app  
-🌐 https://askmydocument.vercel.app  
+#### 📄 AskMyDocs — Verified PDF Question Answering (RAG)
 
-- Built a **document-grounded AI assistant** that answers questions strictly from user-uploaded PDFs.
-- Returns **page-level citations** and is designed to refuse answers unsupported by retrieved context.
-- Deployed backend and frontend separately with automated CI/CD pipelines.
+🔗 [GitHub](https://github.com/bowl1/AskMyDocs-AI-app)  
+🌐 [Live Demo](https://askmydocument.vercel.app)
 
-**Tech:** Python, LangChain, TypeScript, FastAPI, React, Vite, RAG, ChromaDB, Tailwind CSS, Docker, GitHub Actions, Vercel, AWS EC2, HuggingFace Embeddings (intfloat/e5-small-v2), OpenAI-compatible LLM APIs (DeepSeek)
+A retrieval-augmented Q&A app that answers questions about uploaded PDFs and shows the exact sentence behind each answer. The model drafts the answer as separate claims, a second model call checks each claim against the PDF, and code verifies citations, quotes and numbers. Only claims that pass are shown.
+
+- **Hybrid retrieval:** Local E5 embeddings in Chroma fused with BM25 and widened with neighbouring text; one bounded follow-up search when part of a question is unanswered
+- **Claim-level verification:** Every claim links to its source page with the supporting text highlighted; questions the documents cannot answer are refused
+- **Robust PDF ingestion:** PDFium text extraction, bordered tables stored as separate chunks via pdfplumber, and Tesseract OCR for scanned pages (English, Danish, Chinese)
+- **Guardrails:** Question screening, removal of instruction-like text from documents, masking of emails, phone, card and IBAN numbers before model calls, and daily cost caps
+- **Streaming UX:** Server-sent events stream checked claims with progress and a stop button; cited whole-document summaries, follow-up question rewriting, and anonymous session isolation
+- **Evaluation:** 40-question benchmark on real PDFs: page recall@4 0.85, citation precision 0.93 / recall 0.94, 4/4 correct refusals with 0 false refusals, 36/36 faithfulness by LLM-as-a-Judge, and 16/16 attack and privacy cases passed
+- **Testing & delivery:** pytest, Playwright browser tests and container smoke tests in GitHub Actions; Dockerized backend on AWS EC2 behind nginx, frontend on Vercel
+
+**Tech:** Python, FastAPI, LangChain, RAG, Chroma, BM25, HuggingFace Embeddings (intfloat/e5-small-v2), DeepSeek API, PDFium, pdfplumber, Tesseract OCR, server-sent events, SQLite, React, TypeScript, Vite, Tailwind CSS, Playwright, Docker, nginx, GitHub Actions, AWS EC2, Vercel
 
 ---
 
