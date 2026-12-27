@@ -13,7 +13,7 @@ Email: bowenivy0@gmail.com
 ---
 ### Full-stack & AI:
 
-#### ✍️ HeyWrite — AI Template Filling & Verification
+#### ✍️ HeyWrite — Turn Messy Files into a Finished, Checked Document
 
 🔗 [GitHub](https://github.com/bowl1/Hey_write)  
 🌐 [Live Demo](https://hey-write.vercel.app) (no account needed)
