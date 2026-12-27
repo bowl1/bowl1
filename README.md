@@ -13,12 +13,12 @@ Email: bowenivy0@gmail.com
 ---
 ### Full-stack & AI:
 
-#### ✍️ HeyWrite — AI Form Filling with Verified Sources
+#### ✍️ HeyWrite — AI Template Filling & Verification
 
 🔗 [GitHub](https://github.com/bowl1/Hey_write)  
 🌐 [Live Demo](https://hey-write.vercel.app) (no account needed)
 
-An agentic document-filling app: upload a Word or Excel form plus the files that hold the answers (photos, scans, PDFs, emails, spreadsheets), and HeyWrite fills in every row, verifies each answer, and shows the exact quote it came from. Answers that cannot be proven stay blank instead of being guessed.
+An agentic template-filling app: upload a Word or Excel template plus the files that hold the answers (photos, scans, PDFs, emails, spreadsheets), and HeyWrite fills in the template, checks every answer, and shows the exact quote it came from. Answers that cannot be proven stay blank instead of being guessed.
 
 **Features**
 - **Agentic row filling:** A **LangGraph** agent runs a think → use tools → check loop for each row (up to four rows in parallel), choosing between file search, web search, opening pages, law lookups, central-bank exchange rates and a calculator, within bounded steps and retries
