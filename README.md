@@ -154,6 +154,22 @@ A data engineering pipeline that ingests hourly BTC/ETH OHLCV candles from Binan
 
 ---
 
+#### 📦 Olist E-commerce Analytics — Sales & Delivery Reporting Pipeline
+🔗 https://github.com/bowl1/olist-ecommerce-analytics  
+📊 [Interactive Power BI Report](https://app.powerbi.com/view?r=eyJrIjoiYThjNjY1MWMtMzcwYS00YmMyLTg5ZWYtODMwMzhhN2ViMTI0IiwidCI6IjFkNTUyY2EyLTQwMDAtNDc4OC1iOGMyLWM1ZDhmNTljNGQzNCIsImMiOjEwfQ%3D%3D&pageName=7798e14abb38e120a000) (no sign-in required)
+
+An end-to-end analytics pipeline that turns raw order data from Olist, a Brazilian e-commerce platform, into tested, reconciled sales and delivery reporting. Validates **99,441 orders** and analyses the 7,269 placed in January 2018.
+
+- **Dimensional modelling:** Built a star schema in Snowflake with dbt (4 dimensions, 2 fact tables), separating item-level sales from order-level delivery to prevent double counting
+- **Reliable loading:** Python validates all five source tables before any write, then replaces them in a single transaction that rolls back on failure
+- **Orchestration:** Dockerised Airflow DAG runs validation, loading, and the dbt build
+- **Testing & reconciliation:** 33 dbt data tests, pytest coverage for pipeline logic, and 8 headline metrics reconciled between Snowflake and Power BI
+- **Reporting & insights:** Power BI report with DAX measures covering product sales, seller performance, and regional logistics; found that the late-delivery rate rose from 3.8% for orders placed in the first half of the month to 7.4% in the second
+
+**Tech:** Python, SQL, Snowflake, dbt, Apache Airflow, Docker, Power BI, DAX, pytest
+
+---
+
 
 ### Cloud & Devops:
 
